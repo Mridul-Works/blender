@@ -98,8 +98,9 @@ export default function ScrollLogoSection() {
           >
             <fog attach="fog" args={["#050507", 25, 75]} />
             <ambientLight intensity={0.35} />
+            
             <directionalLight position={[4, 6, 8]} intensity={2.5} />
-            <directionalLight position={[-5, 2, 6]} intensity={1} color="#8ab4ff" />
+            <directionalLight position={[5, 2, 6]} intensity={4} color="#8ab4ff" />
             <Suspense fallback={null}>
               <LogoRig progressRef={progressRef} />
               <Environment preset="city" />
