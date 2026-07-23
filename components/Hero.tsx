@@ -1,5 +1,12 @@
 import Scene3D from "@/components/Scene3D";
 
+/**
+ * Static marketing hero: nav, headline copy, and the draggable turntable model.
+ *
+ * Plain flow layout (no scroll rig) — it is the one section that behaves like
+ * an ordinary page. Currently commented out of app/page.tsx while the 3D intro
+ * leads the page.
+ */
 export default function Hero() {
   return (
     <section className="flex min-h-screen w-full flex-col bg-[#050507] text-zinc-50">
@@ -38,6 +45,8 @@ export default function Hero() {
           </p>
         </div>
 
+        {/* Fixed-height wrapper: the Canvas fills its parent, so it needs a
+            parent with a real height to size against. */}
         <div className="h-80 w-full cursor-grab active:cursor-grabbing sm:h-112 lg:h-128">
           <Scene3D />
         </div>

@@ -1,10 +1,17 @@
+/* Tailwind v4: one import pulls in the engine, preflight and utilities. */
 @import "tailwindcss";
 
+/* Page-level palette. The 3D sections paint their own backgrounds, so these
+   only govern the plain document chrome behind/between them. */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+/* Tailwind v4 configures the design system in CSS. `@theme inline` re-exports
+   the variables above as theme tokens, which is what makes `bg-background`,
+   `font-sans` etc. resolve — including the next/font variables set in
+   app/layout.tsx. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

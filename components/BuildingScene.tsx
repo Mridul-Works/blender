@@ -5,6 +5,14 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useGLTF, Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 
+/**
+ * The golden-hour city backdrop revealed at the end of <ScrollLogoSection />.
+ *
+ * Geometry comes from `public/building.glb` + `public/sky.glb` (exported from
+ * blender-scene/building.blend); the clouds and lighting are built here so the
+ * scene can be re-timed without going back to Blender.
+ */
+
 /** Camera rig: matches the Blender framing, with a slow drift and a gentle
  *  push-in as the reveal completes. */
 function Rig({ progressRef }: { progressRef: React.RefObject<number> }) {
@@ -13,6 +21,8 @@ function Rig({ progressRef }: { progressRef: React.RefObject<number> }) {
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
+    // This scene only owns the tail of the parent section's scroll, so remap
+    // progress 0.62-1.0 onto its own 0-1 reveal.
     const reveal = Math.min(1, Math.max(0, (progressRef.current - 0.62) / 0.38));
     smoothed.current += (reveal - smoothed.current) * 0.06;
     const s = smoothed.current;
@@ -28,6 +38,7 @@ function Rig({ progressRef }: { progressRef: React.RefObject<number> }) {
   return null;
 }
 
+/** The baked Blender geometry: the tower itself plus its backdrop dome. */
 function Models() {
   const building = useGLTF("/building.glb");
   const sky = useGLTF("/sky.glb");
@@ -141,10 +152,13 @@ function CloudField() {
 export default function BuildingScene({
   progressRef,
 }: {
+  // Shared with <ScrollLogoSection />, which owns the scroll listener.
   progressRef: React.RefObject<number>;
 }) {
   return (
     <Canvas
+      // `far` is pushed out to 3000 because the cloud field and sky dome sit
+      // hundreds of units behind the building.
       camera={{ position: [48, 6.5, 44], fov: 46, far: 3000 }}
       gl={{ antialias: true }}
       style={{ background: "#050507" }}
