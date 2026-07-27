@@ -17,6 +17,37 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-anton);
+  --font-hand: var(--font-caveat);
+}
+
+/* Entrance choreography for the rocket intro. Each element gets one of these
+   plus its own inline animation-delay, so the section staggers in like a
+   title sequence. `both` keeps elements hidden before their delay elapses. */
+@keyframes intro-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.intro-rise {
+  animation: intro-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-fade {
+  animation: intro-fade 0.9s ease-out both;
 }
 
 @media (prefers-color-scheme: dark) {

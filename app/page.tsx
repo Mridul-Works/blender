@@ -1,14 +1,19 @@
+import BlueprintSection from "@/components/BlueprintSection";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import IgnitionSequence from "@/components/IgnitionSequence";
+import RocketIntro from "@/components/RocketIntro";
 import RocketScene from "@/components/RocketScene";
 import ScrollLogoSection from "@/components/ScrollLogoSection";
 
 /**
  * Landing page.
  *
- * Three scroll-driven acts, all authored in Blender:
+ * Scroll-driven acts, all authored in Blender:
  *
+ *   0. RocketIntro — illoca-style opener: giant AURORA-9 type behind the
+ *      rim-lit vehicle, spec strip in front, camera push-in on scroll,
+ *      dip-to-black hand-off into the logo act.
  *   1. ScrollLogoSection — the logo flies past the camera, then the sunset
  *      building scene fades up behind the welcome line.
  *   2. RocketScene — the camera climbs the AURORA-9 launch vehicle, which
@@ -31,9 +36,11 @@ export default function Home() {
     <>
       {/* Static marketing hero — currently parked while the 3D intro leads. */}
       {/* <Hero /> */}
-      <ScrollLogoSection />
+      <RocketIntro />
+      {/* <ScrollLogoSection /> */}
       {/* <RocketScene /> */}
       <IgnitionSequence />
+      <BlueprintSection />
       <Footer />
     </>
   );
